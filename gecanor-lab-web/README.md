@@ -93,3 +93,8 @@ Envía a **sonia@gecanor.com** con FormSubmit. La primera vez que alguien envíe
 - Se publican solos cuando llega su fecha al ejecutar `python3 source/build.py`: página propia
   en /resources/<slug>, /es/resources/<slug> y /ca/resources/<slug>, listado de Recursos y sitemap.
 - Las portadas tipográficas (una por idioma) las genera `source/covers.py`; el build crea las que falten.
+- Cada post de LinkedIn lleva un vídeo del artículo (1080×1080, 14 s, mismo estilo que las portadas):
+  `python3 source/videos.py <slug>` lo crea en `videos/<slug>.mp4` junto con `<slug>-miniatura.jpg`,
+  a partir de la clave `video` del artículo en `articles.py` (título en líneas, titular y 3–7 puntos clave).
+  En LinkedIn, sube la miniatura como «Vista en miniatura del vídeo» (el primer fotograma está vacío).
+  La carpeta `videos/` no se publica en la web.
