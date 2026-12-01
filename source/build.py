@@ -314,13 +314,13 @@ CAT_LABEL = {'es': {'Formulation': 'Formulación', 'Regulatory': 'Regulación', 
              'en': {}}
 ART_TXT = {
     'es': dict(home='Inicio', services='Servicios', resources='Recursos', start='Empezar', faq='Preguntas frecuentes', sources='Fuentes',
-               by='Por', related='Más artículos', cta='Cuéntanos tu proyecto', read='min de lectura', updated='Publicado el',
+               by='Por', related='Más artículos', cta='Cuéntanos tu proyecto', read='min de lectura', updated='Publicado el', video='El artículo en 14 segundos',
                disclaimer='Artículo informativo; no sustituye el asesoramiento regulatorio de cada producto.'),
     'ca': dict(home='Inici', services='Serveis', resources='Recursos', start='Comencem', faq='Preguntes freqüents', sources='Fonts',
-               by='Per', related='Més articles', cta='Explica\'ns el teu projecte', read='min de lectura', updated='Publicat el',
+               by='Per', related='Més articles', cta='Explica\'ns el teu projecte', read='min de lectura', updated='Publicat el', video='L\'article en 14 segons',
                disclaimer='Article informatiu; no substitueix l\'assessorament regulatori de cada producte.'),
     'en': dict(home='Home', services='Services', resources='Resources', start='Get started', faq='Frequently asked questions', sources='Sources',
-               by='By', related='More articles', cta='Tell us about your project', read='min read', updated='Published on',
+               by='By', related='More articles', cta='Tell us about your project', read='min read', updated='Published on', video='The article in 14 seconds',
                disclaimer='For information only; it does not replace product-specific regulatory advice.'),
 }
 
@@ -332,6 +332,8 @@ nav.site{gap:18px}nav.site a{opacity:1}
 .meta b{color:#0B0B0B;font-weight:500}
 article h1{text-transform:none;font-size:clamp(34px,5vw,58px);letter-spacing:-.03em;line-height:1.02;font-weight:600}
 article .cover{display:block;width:100%;height:auto;border:1px solid #DAD9D4;margin:0 0 32px}
+article .video{margin:0 0 36px;max-width:560px}article .video video{display:block;width:100%;height:auto;aspect-ratio:1/1;background:#0B0B0B;border:1px solid #DAD9D4}
+article .video figcaption{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6F6E69;margin-top:8px}
 .byline{font-size:14px;color:#3A3A38;border-top:1px solid #DAD9D4;border-bottom:1px solid #DAD9D4;padding:12px 0;margin:0 0 32px}
 article .body>p:first-child{font-size:19px;line-height:1.5}
 article h2{font-size:26px;letter-spacing:-.02em;margin:48px 0 10px;line-height:1.15}
@@ -440,6 +442,24 @@ def fdate(d, lang):
     return f'{dd} de {MONTHS[lang][m - 1]} de {y}'
 
 
+VIDEO_SRC = Path(__file__).parent.parent / 'videos'
+
+
+def article_video(a):
+    """Vídeo de LinkedIn del artículo (videos/<slug>.mp4), copiado a assets/videos con ?v= de contenido."""
+    mp4, jpg = VIDEO_SRC / f"{a['slug']}.mp4", VIDEO_SRC / f"{a['slug']}-miniatura.jpg"
+    if not mp4.exists():
+        return None
+    import hashlib
+    dst = OUT / 'assets' / 'videos'; dst.mkdir(parents=True, exist_ok=True)
+    out = {}
+    for key, f in (('mp4', mp4), ('jpg', jpg)):
+        if f.exists():
+            shutil.copyfile(f, dst / f.name)
+            out[key] = f'/assets/videos/{f.name}?v=' + hashlib.md5(f.read_bytes()).hexdigest()[:8]
+    return out
+
+
 def article_page(a, lang):
     t, T, e, P = a[lang], ART_TXT[lang], html.escape, PREFIX[lang]
     path = art_path(a)
@@ -453,6 +473,7 @@ def article_page(a, lang):
                   lambda m: m.group(0) if m.group(1) in live else m.group(2), body)
     cat = CAT_LABEL[lang].get(a['cat'], a['cat'])
     wide, card = '/assets/articles/' + cover_name(a['slug'], lang, 'wide'), '/assets/articles/' + cover_name(a['slug'], lang, 'card')
+    vid = article_video(a)
     ld = [
         {'@type': 'BlogPosting', '@id': canon + '#article', 'headline': t['title'], 'description': t['description'],
          'datePublished': a['date'], 'dateModified': a.get('modified', a['date']), 'inLanguage': lang,
@@ -467,6 +488,15 @@ def article_page(a, lang):
             {'@type': 'ListItem', 'position': 2, 'name': T['resources'], 'item': url(lang, '/resources')},
             {'@type': 'ListItem', 'position': 3, 'name': t['title'], 'item': canon}]},
     ]
+    video = ''
+    cover = f'<img class="cover" src="{wide}" alt="{e(t["title"])}" width="1200" height="630">\n'
+    if vid:
+        poster = vid.get('jpg', card)
+        ld.append({'@type': 'VideoObject', '@id': canon + '#video', 'name': t['title'], 'description': t['description'],
+                   'thumbnailUrl': SITE + poster, 'contentUrl': SITE + vid['mp4'], 'uploadDate': a['date'], 'duration': 'PT14S',
+                   'inLanguage': 'es', 'publisher': {'@id': SITE + '/#org'}})
+        video = (f'<figure class="video"><video controls playsinline muted preload="none" poster="{poster}" width="1080" height="1080">'
+                 f'<source src="{vid["mp4"]}" type="video/mp4"></video><figcaption>{T["video"]}</figcaption></figure>\n')
     h = head('resources', lang, ld, meta=(t['seo_title'], t['description']), path=path, langs=langs, og_type='article', image=SITE + wide)
     h += f'<meta property="article:published_time" content="{a["date"]}">\n'
     faq = ''.join(f'<h3>{e(q)}</h3><p>{e(r)}</p>' for q, r in t['faq'])
@@ -491,8 +521,7 @@ def article_page(a, lang):
 <div class="meta"><b>{e(cat)}</b><span>{a['time'].replace('min', '').strip()} {T['read']}</span><time datetime="{a['date']}">{fdate(a['date'], lang)}</time></div>
 <h1>{e(t['title'])}</h1>
 <p class="byline">{T['by']} <strong>{AUTHOR['name']}</strong>, {AUTHOR['role'][lang]} · {T['updated']} {fdate(a['date'], lang)}</p>
-<img class="cover" src="{wide}" alt="{e(t['title'])}" width="1200" height="630">
-<div class="body">{body}</div>
+{video or cover}<div class="body">{body}</div>
 <section class="faq"><h2>{T['faq']}</h2>{faq}</section>
 <div class="cta"><p>{e(t['cta'])}</p><a href="{P}/get-started">{T['cta']} ↗</a></div>
 <section><h2>{T['sources']}</h2><ul class="src">{src}</ul><p class="disc">{T['disclaimer']}</p></section>
