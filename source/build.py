@@ -112,6 +112,7 @@ def head(page, lang, extra_ld=None, meta=None, path=None, langs=None, og_type='w
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{OG_LOCALE[lang]}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="J2gqw13hy2CzLpNQMPCvFgwUHXEnNivt_Hz1PQpljJE">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
