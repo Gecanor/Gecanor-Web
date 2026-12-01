@@ -145,6 +145,14 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://www.gecanor.com/resources/requisitos-legales-cosmeticos-ue</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gecanor.com/resources/requisitos-legales-cosmeticos-ue"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.gecanor.com/es/resources/requisitos-legales-cosmeticos-ue"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.gecanor.com/ca/resources/requisitos-legales-cosmeticos-ue"/>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.gecanor.com/resources/fabricar-marca-de-cosmetica</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gecanor.com/resources/fabricar-marca-de-cosmetica"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.gecanor.com/es/resources/fabricar-marca-de-cosmetica"/>
@@ -169,6 +177,14 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.gecanor.com/es/resources/requisitos-legales-cosmeticos-ue</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gecanor.com/resources/requisitos-legales-cosmeticos-ue"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.gecanor.com/es/resources/requisitos-legales-cosmeticos-ue"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.gecanor.com/ca/resources/requisitos-legales-cosmeticos-ue"/>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.gecanor.com/es/resources/fabricar-marca-de-cosmetica</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gecanor.com/resources/fabricar-marca-de-cosmetica"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.gecanor.com/es/resources/fabricar-marca-de-cosmetica"/>
@@ -190,6 +206,14 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.gecanor.com/es/resources/crear-marca-cosmetica-propia"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://www.gecanor.com/ca/resources/crear-marca-cosmetica-propia"/>
     <lastmod>2026-11-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.gecanor.com/ca/resources/requisitos-legales-cosmeticos-ue</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gecanor.com/resources/requisitos-legales-cosmeticos-ue"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.gecanor.com/es/resources/requisitos-legales-cosmeticos-ue"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.gecanor.com/ca/resources/requisitos-legales-cosmeticos-ue"/>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
