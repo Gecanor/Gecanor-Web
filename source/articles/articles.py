@@ -181,6 +181,47 @@ ARTICLES = [
             ('Decisión 2013/674/UE · Directrices del anexo I (informe de seguridad)', 'https://eur-lex.europa.eu/eli/dec_impl/2013/674/oj'),
         ],
     },
+    {
+        'slug': 'viales-bebibles-tapon-dosificador',
+        'date': '2026-12-03',
+        'cat': 'Formulation',
+        'time': '6 min',
+        'video': {'es': {
+            'lines': ['Viales bebibles', 'con tapón', 'dosificador'],
+            'kicker': ('Suplementos', 'Monodosis', '2 fases'),
+            'headline': ('El activo, en el tapón.', 'Se mezcla al tomarlo.'),
+            'items': [('Vial', 'Fase líquida: agua, sabor e ingredientes estables', 'Fase 1'),
+                      ('Tapón dosificador', 'Fase en polvo: el activo sensible', 'Fase 2'),
+                      ('Activar', 'Enroscar o presionar: el polvo cae', 'Paso 1'),
+                      ('Agitar', 'El polvo se mezcla con el líquido', 'Paso 2'),
+                      ('Beber', 'El activo, tal como se fabricó', 'Paso 3')]}},
+        'es': {
+            'title': 'Viales bebibles con tapón dosificador: el formato para suplementos con activos sensibles',
+            'seo_title': 'Viales bebibles con tapón dosificador para suplementos',
+            'description': 'Cómo funcionan los viales bebibles con tapón dosificador, qué activos guardar en polvo en el tapón, cómo se fabrican y qué normativa aplica a tu marca de suplementos.',
+            'excerpt': 'Líquido en el vial y activo en polvo en el tapón: cómo funciona este formato, para qué activos sirve y qué tener en cuenta al fabricarlo.',
+            'keywords': ['viales bebibles tapón dosificador', 'suplemento líquido vial', 'vial con tapón reservorio', 'tapón dosificador polvo', 'probióticos bebibles fabricación', 'fabricar viales bebibles marca propia', 'complemento alimenticio en viales', 'monodosis bebible suplemento'],
+            'faq': [
+                ('¿Qué es un vial bebible con tapón dosificador?',
+                 'Es un complemento alimenticio líquido en monodosis con un depósito en el tapón que guarda el activo en polvo. Al enroscar o presionar el tapón, el polvo cae al líquido, se agita y se bebe.'),
+                ('¿Por qué se guarda el activo en el tapón?',
+                 'Porque algunos activos, como los probióticos, pierden eficacia en contacto con el agua. Separados en seco se protegen de la humedad y se mezclan justo antes de tomarlos.'),
+                ('¿Qué ingredientes van en el tapón y cuáles en el vial?',
+                 'En el tapón, los activos sensibles a la humedad; en el vial, los ingredientes estables en disolución y el sabor. Lo decide el equipo de formulación según la estabilidad de cada ingrediente.'),
+                ('¿Un vial bebible es un cosmético o un complemento alimenticio?',
+                 'Es un complemento alimenticio: requiere registro sanitario de la empresa, notificación del producto, ingredientes permitidos, etiqueta conforme y solo alegaciones de salud autorizadas.'),
+                ('¿Se pueden poner alegaciones de salud a los probióticos?',
+                 'En la lista europea de declaraciones autorizadas no hay ninguna para los probióticos como tales; las alegaciones deben apoyarse en otros ingredientes de la fórmula que sí las tengan.'),
+            ],
+            'cta': '¿Tienes en mente un vial bebible para tu marca? Cuéntanos qué activo quieres usar y te respondemos con un primer estudio de viabilidad en 48 horas.',
+        },
+        'sources': [
+            ('AESAN · Complementos alimenticios', 'https://www.aesan.gob.es/en/seguridad-alimentaria/alimentos-especificos/complementos-alimenticios'),
+            ('Reglamento (UE) 432/2012 · Declaraciones de propiedades saludables autorizadas', 'https://eur-lex.europa.eu/eli/reg/2012/432/oj/spa'),
+            ('Reglamento (UE) 1169/2011 sobre la información alimentaria facilitada al consumidor', 'https://eur-lex.europa.eu/eli/reg/2011/1169/oj/spa'),
+            ('Real Decreto 1487/2009 relativo a los complementos alimenticios', 'https://www.boe.es/eli/es/rd/2009/10/26/1487'),
+        ],
+    },
 ]
 
 for _a in ARTICLES:

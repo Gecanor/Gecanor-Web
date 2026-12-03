@@ -145,6 +145,14 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://www.gecanor.com/resources/viales-bebibles-tapon-dosificador</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gecanor.com/resources/viales-bebibles-tapon-dosificador"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.gecanor.com/es/resources/viales-bebibles-tapon-dosificador"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.gecanor.com/ca/resources/viales-bebibles-tapon-dosificador"/>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.gecanor.com/resources/requisitos-legales-cosmeticos-ue</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gecanor.com/resources/requisitos-legales-cosmeticos-ue"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.gecanor.com/es/resources/requisitos-legales-cosmeticos-ue"/>
@@ -177,6 +185,14 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.gecanor.com/es/resources/viales-bebibles-tapon-dosificador</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gecanor.com/resources/viales-bebibles-tapon-dosificador"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.gecanor.com/es/resources/viales-bebibles-tapon-dosificador"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.gecanor.com/ca/resources/viales-bebibles-tapon-dosificador"/>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.gecanor.com/es/resources/requisitos-legales-cosmeticos-ue</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gecanor.com/resources/requisitos-legales-cosmeticos-ue"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.gecanor.com/es/resources/requisitos-legales-cosmeticos-ue"/>
@@ -206,6 +222,14 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.gecanor.com/es/resources/crear-marca-cosmetica-propia"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://www.gecanor.com/ca/resources/crear-marca-cosmetica-propia"/>
     <lastmod>2026-11-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.gecanor.com/ca/resources/viales-bebibles-tapon-dosificador</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gecanor.com/resources/viales-bebibles-tapon-dosificador"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.gecanor.com/es/resources/viales-bebibles-tapon-dosificador"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.gecanor.com/ca/resources/viales-bebibles-tapon-dosificador"/>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
