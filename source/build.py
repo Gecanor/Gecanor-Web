@@ -332,7 +332,8 @@ nav.site{gap:18px}nav.site a{opacity:1}
 .meta b{color:#0B0B0B;font-weight:500}
 article h1{text-transform:none;font-size:clamp(34px,5vw,58px);letter-spacing:-.03em;line-height:1.02;font-weight:600}
 article .cover{display:block;width:100%;height:auto;border:1px solid #DAD9D4;margin:0 0 32px}
-article .video{margin:0 0 36px;max-width:560px}article .video video{display:block;width:100%;height:auto;aspect-ratio:1/1;background:#0B0B0B;border:1px solid #DAD9D4}
+article .cover-video{margin:0 0 32px}article .cover-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#E9E8E3;border:1px solid #DAD9D4}
+article .video{margin:8px 0 36px;max-width:560px}article .video video{display:block;width:100%;height:auto;aspect-ratio:1/1;background:#0B0B0B;border:1px solid #DAD9D4}
 article .video figcaption{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6F6E69;margin-top:8px}
 .byline{font-size:14px;color:#3A3A38;border-top:1px solid #DAD9D4;border-bottom:1px solid #DAD9D4;padding:12px 0;margin:0 0 32px}
 article .body>p:first-child{font-size:19px;line-height:1.5}
@@ -460,6 +461,21 @@ def article_video(a):
     return out
 
 
+def article_cover_video(a):
+    """Vídeo de portada del artículo (videos/portadas/<slug>.mp4 + -poster.jpg), estilo vídeo de la home."""
+    mp4, jpg = VIDEO_SRC / 'portadas' / f"{a['slug']}.mp4", VIDEO_SRC / 'portadas' / f"{a['slug']}-poster.jpg"
+    if not mp4.exists():
+        return None
+    import hashlib
+    dst = OUT / 'assets' / 'videos' / 'portadas'; dst.mkdir(parents=True, exist_ok=True)
+    out = {}
+    for key, f in (('mp4', mp4), ('jpg', jpg)):
+        if f.exists():
+            shutil.copyfile(f, dst / f.name)
+            out[key] = f'/assets/videos/portadas/{f.name}?v=' + hashlib.md5(f.read_bytes()).hexdigest()[:8]
+    return out
+
+
 def article_page(a, lang):
     t, T, e, P = a[lang], ART_TXT[lang], html.escape, PREFIX[lang]
     path = art_path(a)
@@ -474,6 +490,7 @@ def article_page(a, lang):
     cat = CAT_LABEL[lang].get(a['cat'], a['cat'])
     wide, card = '/assets/articles/' + cover_name(a['slug'], lang, 'wide'), '/assets/articles/' + cover_name(a['slug'], lang, 'card')
     vid = article_video(a)
+    cvid = article_cover_video(a)
     ld = [
         {'@type': 'BlogPosting', '@id': canon + '#article', 'headline': t['title'], 'description': t['description'],
          'datePublished': a['date'], 'dateModified': a.get('modified', a['date']), 'inLanguage': lang,
@@ -497,6 +514,13 @@ def article_page(a, lang):
                    'inLanguage': 'es', 'publisher': {'@id': SITE + '/#org'}})
         video = (f'<figure class="video"><video controls playsinline muted preload="none" poster="{poster}" width="1080" height="1080">'
                  f'<source src="{vid["mp4"]}" type="video/mp4"></video><figcaption>{T["video"]}</figcaption></figure>\n')
+    if cvid:
+        cposter = cvid.get('jpg', wide)
+        ld.append({'@type': 'VideoObject', '@id': canon + '#cover-video', 'name': t['title'], 'description': t['description'],
+                   'thumbnailUrl': SITE + cposter, 'contentUrl': SITE + cvid['mp4'], 'uploadDate': a['date'], 'duration': 'PT9S',
+                   'publisher': {'@id': SITE + '/#org'}})
+        cover = (f'<figure class="cover-video"><video autoplay muted loop playsinline preload="metadata" poster="{cposter}" '
+                 f'width="1280" height="720" aria-label="{e(t["title"])}"><source src="{cvid["mp4"]}" type="video/mp4"></video></figure>\n')
     h = head('resources', lang, ld, meta=(t['seo_title'], t['description']), path=path, langs=langs, og_type='article', image=SITE + wide)
     h += f'<meta property="article:published_time" content="{a["date"]}">\n'
     faq = ''.join(f'<h3>{e(q)}</h3><p>{e(r)}</p>' for q, r in t['faq'])
@@ -521,7 +545,8 @@ def article_page(a, lang):
 <div class="meta"><b>{e(cat)}</b><span>{a['time'].replace('min', '').strip()} {T['read']}</span><time datetime="{a['date']}">{fdate(a['date'], lang)}</time></div>
 <h1>{e(t['title'])}</h1>
 <p class="byline">{T['by']} <strong>{AUTHOR['name']}</strong>, {AUTHOR['role'][lang]} · {T['updated']} {fdate(a['date'], lang)}</p>
-{video or cover}<div class="body">{body}</div>
+{cover if cvid else (video or cover)}<div class="body">{body}</div>
+{video if cvid else ''}
 <section class="faq"><h2>{T['faq']}</h2>{faq}</section>
 <div class="cta"><p>{e(t['cta'])}</p><a href="{P}/get-started">{T['cta']} ↗</a></div>
 <section><h2>{T['sources']}</h2><ul class="src">{src}</ul><p class="disc">{T['disclaimer']}</p></section>
