@@ -222,6 +222,47 @@ ARTICLES = [
             ('Real Decreto 1487/2009 relativo a los complementos alimenticios', 'https://www.boe.es/eli/es/rd/2009/10/26/1487'),
         ],
     },
+    {
+        'slug': 'fabricar-gummies-complemento-alimenticio',
+        'date': '2026-12-15',
+        'cat': 'Formulation',
+        'time': '6 min',
+        'video': {'es': {
+            'lines': ['Gummies', 'para tu marca', 'de suplementos'],
+            'kicker': ('Gominolas', 'Suplementos', '5 claves'),
+            'headline': ('No es un caramelo', 'con vitaminas.'),
+            'items': [('Gelatina o pectina', 'Textura, proceso y público vegano', 'Base'),
+                      ('Excedente de activo', 'El calor y el pH degradan vitaminas', 'Activos'),
+                      ('Dosis por gominola', 'A veces hacen falta 2 o más al día', 'Dosis'),
+                      ('Envase con barrera', 'Bote hermético o doypack', 'Envase'),
+                      ('Advertencias en etiqueta', 'Dosis y fuera del alcance de los niños', 'Etiqueta')]}},
+        'es': {
+            'title': 'Gummies de complemento alimenticio: cómo se desarrollan y fabrican con tu marca',
+            'seo_title': 'Fabricar gummies de complemento alimenticio con tu marca',
+            'description': 'Cómo desarrollar y fabricar gummies (gominolas) de complemento alimenticio con tu marca: gelatina o pectina, activos y excedentes, dosis, envase y normativa.',
+            'excerpt': 'Gelatina o pectina, activos que sobreviven al proceso, cuánto cabe en cada gominola, envase y normativa: lo que hay que saber antes de lanzar gummies.',
+            'keywords': ['fabricar gummies', 'gummies marca propia', 'fabricante de gummies marca blanca', 'gominolas complemento alimenticio', 'gummies veganas pectina', 'gummies vitaminas fabricación', 'gummies nutricosmética', 'gummies sin azúcar'],
+            'faq': [
+                ('¿Se pueden fabricar gummies de complemento alimenticio con mi marca?',
+                 'Sí. Se desarrolla la fórmula (base, activos, sabor y dosis), se elige el envase y se fabrica con un laboratorio especializado; después se notifica como complemento alimenticio.'),
+                ('¿Qué diferencia hay entre gummies de gelatina y de pectina?',
+                 'La gelatina es de origen animal y da una textura elástica; la pectina es vegetal, apta para veganos, y da una textura más firme.'),
+                ('¿Por qué las gummies llevan más vitamina de la declarada?',
+                 'Porque la cocción a alta temperatura y el pH ácido degradan parte de las vitaminas; se formula con excedente para que la cantidad declarada se mantenga hasta el final de la vida útil.'),
+                ('¿Cuántas gummies hay que tomar al día?',
+                 'Depende de la dosis de activo: una gominola pesa pocos gramos, así que algunos productos reparten la dosis diaria en dos o más unidades.'),
+                ('¿Las gummies sin azúcar necesitan alguna advertencia?',
+                 'Si los polialcoholes superan el 10 % del producto, la etiqueta debe advertir que un consumo excesivo puede producir efectos laxantes.'),
+            ],
+            'cta': '¿Quieres lanzar gummies con tu marca? Cuéntanos qué activo y qué público tienes en mente y te respondemos con un primer estudio de viabilidad en 48 horas.',
+        },
+        'sources': [
+            ('Real Decreto 1487/2009 relativo a los complementos alimenticios', 'https://www.boe.es/eli/es/rd/2009/10/26/1487'),
+            ('Reglamento (UE) 1169/2011 sobre la información alimentaria facilitada al consumidor', 'https://eur-lex.europa.eu/eli/reg/2011/1169/oj/spa'),
+            ('Reglamento (UE) 432/2012 · Declaraciones de propiedades saludables autorizadas', 'https://eur-lex.europa.eu/eli/reg/2012/432/oj/spa'),
+            ('AESAN · Complementos alimenticios', 'https://www.aesan.gob.es/en/seguridad-alimentaria/alimentos-especificos/complementos-alimenticios'),
+        ],
+    },
 ]
 
 for _a in ARTICLES:
